@@ -39,7 +39,7 @@ NumPy, SciPy, Pandas, Matplotlib
 
 
 # 📸 Screenshots:
-<img src="screenshot.png" width="700"/>
+<img src="Screenshot%202025-10-25%20001738.png" width="700"/>
 
 
 # 📚 Background:
