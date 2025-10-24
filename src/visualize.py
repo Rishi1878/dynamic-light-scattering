@@ -14,23 +14,24 @@ class DLSApp(tk.Tk):
         self.title("DLS Analysis Tool")
         self.geometry("900x850")
         self.configure(background="#f0f0f0")
-        self.create_widgets()
         self.tau_data = None
         self.g2_data = None
         self.beta = 1.0
+        self.create_widgets()
 
     def create_widgets(self):
-        # Create GUI elements: import button, parameter inputs, buttons for plotting & analysis
-        # Example:
         control_frame = ttk.Frame(self, padding=10)
         control_frame.pack(side=tk.LEFT, fill=tk.Y)
 
         import_button = ttk.Button(control_frame, text="Import Excel File", command=self.import_file)
         import_button.pack(fill=tk.X)
 
-        # More widgets input for parameters, beta calculation, plotting etc.
+        plot_button = ttk.Button(control_frame, text="Plot Raw Data", command=self.plot_raw_data)
+        plot_button.pack(fill=tk.X)
 
-        self.figure, self.ax = plt.subplots()
+        # You can extend this section with input fields and buttons for parameters and analyses
+
+        self.figure, self.ax = plt.subplots(figsize=(6,5))
         self.canvas = FigureCanvasTkAgg(self.figure, master=self)
         self.canvas.get_tk_widget().pack(side=tk.RIGHT, fill=tk.BOTH, expand=True)
 
@@ -38,10 +39,9 @@ class DLSApp(tk.Tk):
         file_path = filedialog.askopenfilename(filetypes=[("Excel files", "*.xlsx")])
         if file_path:
             df = pd.read_excel(file_path)
-            # Assume tau_data first columns except last, g2_data last column
             self.tau_data = df.iloc[1:, :-1].values.flatten()
             self.g2_data = df.iloc[1:, -1].values.flatten()
-            messagebox.showinfo("Data Imported", f"Data loaded: {len(self.tau_data)} points")
+            messagebox.showinfo("Data Imported", f"Loaded {len(self.tau_data)} points")
 
     def plot_raw_data(self):
         if self.tau_data is None or self.g2_data is None:
@@ -55,8 +55,6 @@ class DLSApp(tk.Tk):
         self.ax.legend()
         self.figure.tight_layout()
         self.canvas.draw()
-
-    # Other UI actions calling analyze.py functions
 
 if __name__ == "__main__":
     app = DLSApp()
